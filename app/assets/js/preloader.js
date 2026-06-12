@@ -14,8 +14,21 @@ const logger = LoggerUtil.getLogger('Preloader')
 
 logger.info('Loading..')
 
+function updateLoading(text, percent) {
+    window.addEventListener('DOMContentLoaded', () => {
+        const statusText = document.getElementById('loadingStatusText');
+        const progressFill = document.getElementById('loadingProgressFill');
+        if (statusText) statusText.innerText = text;
+        if (progressFill) progressFill.style.width = percent + '%';
+    });
+}
+
+updateLoading('Loading configuration...', 20);
+
 // Load ConfigManager
 ConfigManager.load()
+
+updateLoading('Initializing managers...', 40);
 
 // Yuck!
 // TODO Fix this
@@ -24,6 +37,8 @@ DistroAPI['instanceDir'] = ConfigManager.getInstanceDirectory()
 
 // Load Strings
 LangLoader.setupLanguage()
+
+updateLoading('Loading distribution...', 60);
 
 /**
  * 
@@ -40,13 +55,14 @@ function onDistroLoad(data){
         }
     }
     ipcRenderer.send('distributionIndexDone', data != null)
+    updateLoading('Done!', 100);
 }
 
 // Ensure Distribution is downloaded and cached.
 DistroAPI.getDistribution()
     .then(heliosDistro => {
         logger.info('Loaded distribution index.')
-
+        updateLoading('Starting...', 80);
         onDistroLoad(heliosDistro)
     })
     .catch(err => {

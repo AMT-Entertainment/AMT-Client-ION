@@ -30,9 +30,7 @@
     <%- include('frame') %>
     <div id="main">
         <%- include('welcome') %>
-        <%- include('login') %>
         <%- include('waiting') %>
-        <%- include('loginOptions') %>
         <%- include('settings') %>
         <%- include('landing') %>
     </div>
@@ -41,7 +39,10 @@
         <div id="loadingContent">
             <div id="loadSpinnerContainer">
                 <img id="loadCenterImage" src="assets/images/LoadingSeal.png">
-                <img id="loadSpinnerImage" class="rotating" src="assets/images/LoadingText.png">
+                <div id="loadingStatusContainer">
+                    <p id="loadingStatusText">Initializing ION...</p>
+                    <div id="loadingProgressBar"><div id="loadingProgressFill"></div></div>
+                </div>
             </div>
         </div>
     </div>
